@@ -1,20 +1,35 @@
-# Phoenix (Anti-Gravity Phoenix v4)
+# Phoenix (Anti-Gravity Phoenix v4) — Retired 2026-09-17
 
-> **A production-grade, AI-assisted financial intelligence and execution system for Arbitrum.**
+> **RETIRED — measured negative result.** Phoenix is no longer a running production system. No opportunity cleared the required economic and safety gates, and no revenue transaction was executed before retirement on **2026-09-17**. This repository is kept as a fail-closed architecture and decision-record case study, not as a live trading system.
 
-Phoenix combines real-time blockchain data, independent state verification, conservative transaction economics, protected execution, and production observability in one end-to-end system.
+**Status:** Retired (builder-attested) · **Network targeted:** Arbitrum One · **Outcome:** $0 moved, 0 unauthorized actions · [Quantiviq retirement record](https://quantiviq.xyz/work/phoenix)
 
-It currently supports three opportunity lanes:
+Before retirement, Phoenix combined real-time blockchain data, independent state verification, conservative transaction economics, protected execution, and production observability in one end-to-end system. It targeted three opportunity lanes:
 
 - **Aave V3 liquidation intelligence and execution readiness**
 - **Atlas auction monitoring and solver opportunity handling**
 - **Origin-aware DEX arbitrage / backrun research across V3-style pools**
 
-Phoenix is designed to answer one question safely:
+Phoenix was designed to answer one question safely:
 
 > **Is this opportunity still profitable after every known cost, execution constraint, and uncertainty reserve?**
 
-No profitability is guaranteed. The system is intentionally fail-closed and will not submit a transaction unless all technical, economic, and operational gates pass.
+The answer from measurement was **no** for the targeted opportunity set. The system was intentionally fail-closed and refused to submit a transaction unless all technical, economic, and operational gates passed. The rest of this document describes the architecture as built prior to retirement.
+
+---
+
+## Retirement Record (2026-09-17)
+
+| Item | Record |
+|---|---|
+| Lifecycle | **Retired — measured negative result**, 2026-09-17 |
+| Measured outcome | No opportunity cleared the economic and safety gates; **no revenue transaction executed; $0 moved; 0 unauthorized actions** |
+| Shadow decisions | Owner-attested count: **39,538** shadow decisions (opportunities considered while execution authority stayed closed). This figure is attested by the owner and **cannot be independently reproduced from public artifacts today** (the public decision ledger carries two entries; public gate/shadow reports carry no total). It counts decisions refused, not trades. |
+| Deployment | Builder's own experiment; **not a client deployment**; no customer used it |
+| Licensing / archive | No license declared; the repository remains public for inspection. Archive and license decisions are pending with the owner. |
+| Evidence | [quantiviq.xyz/work/phoenix](https://quantiviq.xyz/work/phoenix) — includes explicit "what the evidence does and does not show" |
+
+**Why it matters:** A live financial system can legitimately not trade. When measurement showed that no targeted opportunity would clear the conservative economic gates, the system was retired rather than loosening the gates. That is a recorded negative result, not evidence of profitability or a live production service.
 
 ---
 
@@ -22,7 +37,7 @@ No profitability is guaranteed. The system is intentionally fail-closed and will
 
 Most blockchain trading systems are described as strategy code.
 
-In practice, a production system must coordinate much more:
+In practice, any value-bearing execution system must coordinate much more:
 
 - real-time event ingestion
 - on-chain account and reserve state
@@ -528,25 +543,18 @@ The project explores how a product-oriented builder can coordinate financial eng
 
 ---
 
-## Current Status
+## Current Status — Retired 2026-09-17
 
-Phoenix supports protected, continuous production hunting with independently controlled Aave and Atlas revenue lanes.
+Phoenix is **retired**. It does not run, hunt, or hold execution authority. No Aave, Atlas, or DEX revenue lane was ever activated to execute a revenue transaction; no positive realized net PnL was recorded.
 
-A healthy production system may legitimately remain in:
-
-```text
-FULL_LIVE_NO_ALPHA
-```
-
-This means the system is live, exact-state authority is available, and no currently observed opportunity passes every profitability and safety gate.
-
-The stronger business terminal state is:
+For historical context, the design defined two terminal states:
 
 ```text
-FIRST_POSITIVE_REALIZED_PNL
+FULL_LIVE_NO_ALPHA          // exact-state authority available; no observed opportunity passes all gates
+FIRST_POSITIVE_REALIZED_PNL // requires a submitted, confirmed, balance-reconciled, net-positive transaction
 ```
 
-That state is valid only after a real transaction is submitted, confirmed, balance-reconciled, and produces positive realized net PnL.
+`FULL_LIVE_NO_ALPHA` was the state the system reached and held. Measurement led to retirement rather than continued operation. See the [Retirement Record](#retirement-record-2026-09-17) and [Quantiviq's Phoenix record](https://quantiviq.xyz/work/phoenix).
 
 ---
 
